@@ -1,0 +1,22 @@
+.cards-page {
+    background-color: lightsalmon;
+}
+
+.cards-page__link {
+    color: #7a3b22;
+    text-decoration: underline;
+}
+
+.cards-page__link:hover {
+    color: #4a1f0e;
+}
+
+.cards-page .card {
+    border: 0;
+    box-shadow: 0 6px 16px rgba(90, 35, 10, 0.12);
+}
+
+.cards-page .card-img-top {
+    width: 100%;
+    height: auto;
+}

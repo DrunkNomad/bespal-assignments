@@ -1,0 +1,299 @@
+$list-img-circle: "smm.jpg", "email.png", "ya-direct.png", "seo.jpg", "cross.jpg";
+
+@font-face {
+    font-family: "ProximaSoft-Regular";
+    font-weight: 200 1000;
+    font-display: swap;
+    src: url("../font/Nunito-Variable.ttf") format("truetype");
+}
+$font: "ProximaSoft-Regular";
+
+@mixin flexible () {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 15vh;
+    padding: 0 2%;
+}
+
+.logo {
+    background: url("../img/logo.jpg") center / contain no-repeat;
+    width: 200px;
+    height: 100%;
+}
+
+.top {
+    width: unquote("-webkit-calc(100% - 200px)");
+    gap: 6px;
+    @include flexible ();
+
+    div {
+        @include flexible ();
+        background: #6699CC;
+        flex: 1 1 20%;
+        height: 5vh;
+        font-family: $font;
+        font-size: 1.5rem;
+        color: white;
+        cursor: pointer;
+        transition: background 0.3s ease, letter-spacing 0.3s ease;
+
+        &:hover {
+            background: darken(#6699CC, 12%);
+            letter-spacing: 0.05em;
+        }
+    }
+}
+
+.second-row {
+    @include flexible ();
+    background: url("../img/logo-marketing.jpg") no-repeat;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 1;
+    background-size: cover;
+    font-family: $font;
+    font-size: 5rem;
+    margin-bottom: 50px;
+
+    .utp {
+        transition: transform 0.5s ease, text-shadow 0.5s ease;
+
+        &:hover {
+            transform: scale(1.04);
+            text-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+        }
+    }
+}
+
+@for $i from 1 to 5 {
+    .repeat-lines#{$i} {
+        display: flex;
+        height: auto;
+        margin: 0 30px;
+
+        .text,
+        .img {
+            flex: 1 1 50%;
+        }
+
+        .text {
+            margin: 0 30px;
+            font-family: $font;
+            font-size: 2rem;
+            line-height: 1.25;
+            align-self: flex-start;
+        }
+
+        .img {
+            aspect-ratio: 2 / 1.5;
+            object-fit: contain;
+        }
+
+        img {
+            width: 100%;
+            height: auto;
+            border-radius: 4px;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+            &:hover {
+                transform: scale(1.02);
+                box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+            }
+        }
+
+        @if $i % 2 == 0 {
+            flex-direction: row-reverse;
+        }
+    }
+}
+
+$j: 1;
+.circle-line {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 50px;
+
+    @each $i in $list-img-circle {
+        .circle#{$j} {
+            aspect-ratio: 1 / 1;
+            flex: 0 0 15vw;
+            background: url("../img/" + $i) no-repeat;
+            background-size: cover;
+            border-radius: 150px; // круг — скругление углов блока
+            border: 3px solid rgb(0, 0, 204);
+            box-shadow: 2px 2px 3px #66FFFF;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+            &:hover {
+                transform: translateY(-8px) scale(1.05);
+                box-shadow: 4px 8px 12px #66FFFF;
+            }
+        }
+        $j: $j + 1;
+    }
+}
+
+@media (max-width: 1200px) {
+    .second-row {
+        aspect-ratio: 2 / 1;
+        font-size: 3rem;
+    }
+
+    .top div {
+        font-size: 1.15rem;
+    }
+
+    @for $i from 1 to 5 {
+        .repeat-lines#{$i} {
+            .text {
+                font-size: 1.45rem;
+            }
+        }
+    }
+}
+
+#menu__toggle {
+    opacity: 0;
+}
+
+.hamburger-menu {
+    display: none;
+}
+
+.menu__btn {
+    @include flexible ();
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 26px;
+    height: 26px;
+    cursor: pointer;
+    z-index: 1;
+}
+
+.menu__btn > span,
+.menu__btn > span::before,
+.menu__btn > span::after {
+    display: block;
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    background-color: #616161;
+    transition-duration: 0.25s;
+}
+
+.menu__btn > span::before {
+    content: "";
+    top: -8px;
+}
+
+.menu__btn > span::after {
+    content: "";
+    top: 8px;
+}
+
+.menu__box {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    height: 100%;
+    margin: 0;
+    padding: 80px 0;
+    list-style: none;
+    background-color: #ECEFF1;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.4);
+    transition-duration: 0.25s;
+    z-index: 2;
+}
+
+.menu__item {
+    display: block;
+    padding: 12px 24px;
+    color: #333;
+    font-family: $font;
+    font-size: 20px;
+    font-weight: 600;
+    text-decoration: none;
+    transition-duration: 0.25s;
+
+    &:hover {
+        background-color: #CFD8DC;
+    }
+}
+
+#menu__toggle:checked ~ .menu__btn > span {
+    transform: rotate(45deg);
+}
+
+#menu__toggle:checked ~ .menu__btn > span::before {
+    top: 0;
+    transform: rotate(0);
+}
+
+#menu__toggle:checked ~ .menu__btn > span::after {
+    top: 0;
+    transform: rotate(90deg);
+}
+
+#menu__toggle:checked ~ .menu__box {
+    left: 0 !important;
+}
+
+@media (max-width: 800px) {
+    .hamburger-menu {
+        display: block;
+    }
+
+    header {
+        display: none;
+    }
+
+    .second-row {
+        margin-bottom: 20px;
+        padding: 0 10px;
+        font-size: 2rem;
+        text-align: center;
+    }
+
+    @for $i from 1 to 5 {
+        .repeat-lines#{$i} {
+            display: flex;
+            flex-direction: column;
+            margin: 30px 30px;
+            border: 3px solid black;
+            border-radius: 10px;
+            overflow: hidden;
+
+            .img,
+            .text {
+                flex: 1 1 auto;
+                margin: 0;
+            }
+
+            .text {
+                padding: 15px 18px 18px;
+                font-size: 1.1rem;
+            }
+        }
+    }
+
+    .circle-line {
+        flex-wrap: wrap;
+        gap: 18px 6vw;
+        padding: 0 6vw;
+        margin-top: 30px;
+
+        [class^="circle"] {
+            flex: 0 0 26vw;
+        }
+    }
+}

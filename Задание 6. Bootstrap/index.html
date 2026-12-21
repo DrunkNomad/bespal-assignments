@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Задание 6. Bootstrap — формы и компоненты</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <div class="container py-5">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between mb-4">
+            <h1 class="h3 mb-2 mb-sm-0">Bootstrap: формы и компоненты</h1>
+            <ul class="nav nav-pills">
+                <li class="nav-item"><a class="nav-link active" href="index.html">Формы и компоненты</a></li>
+                <li class="nav-item"><a class="nav-link" href="cards.html">Карточки и модальное окно</a></li>
+            </ul>
+        </div>
+
+        <div class="row mb-5">
+            <div class="col-md-7 col-lg-5">
+                <form class="js-demo-form" action="#" method="post">
+                    <div class="form-group">
+                        <label for="email1">Email</label>
+                        <input type="email" class="form-control" id="email1" name="email" placeholder="Введите email"
+                               pattern="[^@\s]+@[^@\s]+\.[a-zA-Zа-яА-Я]{2,}"
+                               title="Введите корректный email, например ivan@example.com" required>
+                        <small class="form-text text-muted">Пример строки с подсказкой</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="password1">Пароль</label>
+                        <input type="password" class="form-control" id="password1" name="password" placeholder="Пароль"
+                               pattern=".{6,}" title="Пароль должен содержать не менее 6 символов" required>
+                    </div>
+                    <div class="form-check mb-3">
+                        <input type="checkbox" class="form-check-input" id="checkbox1" name="remember">
+                        <label class="form-check-label" for="checkbox1">Чекбокс</label>
+                    </div>
+                    <button type="submit" class="btn btn-success">Войти</button>
+                </form>
+                <div class="js-form-result mt-3"></div>
+            </div>
+        </div>
+
+        <form class="js-demo-form form-inline mb-5" action="#" method="post">
+            <label class="mr-2" for="email2">Email</label>
+            <input type="email" class="form-control mr-3 mb-2 mb-sm-0" id="email2" name="email" placeholder="Введите email"
+                   pattern="[^@\s]+@[^@\s]+\.[a-zA-Zа-яА-Я]{2,}"
+                   title="Введите корректный email, например ivan@example.com" required>
+            <label class="mr-2" for="password2">Пароль</label>
+            <input type="password" class="form-control mr-3 mb-2 mb-sm-0" id="password2" name="password" placeholder="Пароль"
+                   pattern=".{6,}" title="Пароль должен содержать не менее 6 символов" required>
+            <button type="submit" class="btn btn-success mb-2 mb-sm-0">Войти</button>
+        </form>
+
+        <div class="mb-5">
+            <button type="button" class="btn btn-light mr-2 mb-2">Стандартная</button>
+            <button type="button" class="btn btn-primary mr-2 mb-2">Основная</button>
+            <button type="button" class="btn btn-success mr-2 mb-2">Подтвердить</button>
+            <button type="button" class="btn btn-info mr-2 mb-2">Уведомление</button>
+            <button type="button" class="btn btn-warning mr-2 mb-2">Внимание</button>
+            <button type="button" class="btn btn-danger mr-2 mb-2">Отмена</button>
+            <a class="btn btn-link mb-2" href="cards.html">Ссылка</a>
+        </div>
+
+        <h2 class="h5 text-muted mb-2">Таблица 1</h2>
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead class="thead-light">
+                    <tr>
+                        <th scope="col">Имя</th>
+                        <th scope="col">Фамилия</th>
+                        <th scope="col">Почта</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Иван</td>
+                        <td>Николаючук</td>
+                        <td>ivan@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>Мария</td>
+                        <td>Иванова</td>
+                        <td>mary@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>Юлия</td>
+                        <td>Петренко</td>
+                        <td>julia@example.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h5 text-muted mb-2">Таблица 2</h2>
+        <div class="table-responsive">
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Имя</th>
+                        <th scope="col">Фамилия</th>
+                        <th scope="col">Почта</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Иван</td>
+                        <td>Николаючук</td>
+                        <td>ivan@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>Мария</td>
+                        <td>Иванова</td>
+                        <td>mary@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>Юлия</td>
+                        <td>Петренко</td>
+                        <td>julia@example.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <h2 class="h5 text-muted mb-2">Таблица 3</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th scope="col" class="table-active">Имя (active)</th>
+                        <th scope="col" class="table-success">Фамилия (success)</th>
+                        <th scope="col" class="table-info">Почта (info)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="table-warning">Иван (warning)</td>
+                        <td>Николаючук</td>
+                        <td class="table-danger">ivan@example.com (danger)</td>
+                    </tr>
+                    <tr>
+                        <td>Мария</td>
+                        <td>Иванова</td>
+                        <td>mary@example.com</td>
+                    </tr>
+                    <tr>
+                        <td>Юлия</td>
+                        <td class="table-active">Петренко (active)</td>
+                        <td>julia@example.com</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+    <script src="vendor/jquery-3.6.0.min.js"></script>
+    <script src="vendor/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

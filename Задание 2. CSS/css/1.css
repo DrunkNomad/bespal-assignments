@@ -1,0 +1,43 @@
+body {
+    background: url(../img/fon.png) repeat-y 100%;
+}
+
+.blue {
+    color: darkblue;
+}
+
+.sea {
+    color: seagreen;
+    text-decoration: overline orange;
+}
+
+.center {
+    text-align: center;
+}
+
+.right {
+    text-align: right;
+}
+
+.big {
+    font-size: 2rem;
+}
+
+.small {
+    font-size: 0.8rem;
+}
+
+table {
+    border-top: darkcyan 10px inset;
+    border-left: yellow 5px inset;
+    border-right: red 8px dashed;
+    border-bottom: green 5px dotted;
+}
+
+ol {
+    list-style-type: lower-greek;
+}
+
+ul {
+    list-style-type: square;
+}

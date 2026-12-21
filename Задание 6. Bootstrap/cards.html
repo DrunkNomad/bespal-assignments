@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Задание 6. Bootstrap — карточки и модальное окно</title>
+    <link rel="stylesheet" href="vendor/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="cards-page">
+
+    <div class="container py-5" style="max-width: 1000px;">
+
+        <div class="js-modal-result mb-3"></div>
+
+        <div class="row">
+
+            <div class="col-12 col-sm-6 col-md-4 mb-4 d-flex align-items-stretch">
+                <div class="card w-100">
+                    <img class="card-img-top img-fluid" src="img/kittens-1.jpg" alt="Два котёнка сидят на скамейке среди цветов">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Название карточки</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <button type="button" class="btn btn-primary mt-auto align-self-start"
+                                data-toggle="modal" data-target="#formModal">Go somewhere</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 mb-4 d-flex align-items-stretch">
+                <div class="card w-100">
+                    <img class="card-img-top img-fluid" src="img/kittens-2.jpg" alt="Полосатый котёнок лежит на боку и смотрит в камеру">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Название карточки</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <button type="button" class="btn btn-primary mt-auto align-self-start"
+                                data-toggle="modal" data-target="#formModal">Go somewhere</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-md-4 mb-4 d-flex align-items-stretch">
+                <div class="card w-100">
+                    <img class="card-img-top img-fluid" src="img/kittens-3.jpg" alt="Котёнок сидит на синем пледе и показывает язычок">
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">Название карточки</h5>
+                        <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+                        <button type="button" class="btn btn-primary mt-auto align-self-start"
+                                data-toggle="modal" data-target="#formModal">Go somewhere</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-2">
+            <a class="small cards-page__link" href="index.html">&larr; Вернуться к формам и компонентам</a>
+        </div>
+    </div>
+
+    <div class="modal fade" id="formModal" tabindex="-1" role="dialog" aria-labelledby="formModalLabel" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <form class="modal-content js-modal-form" action="#" method="post">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="formModalLabel">Modal title</h5>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label for="modalEmail">Email address</label>
+                        <input type="email" class="form-control" id="modalEmail" name="email"
+                               aria-describedby="modalEmailHelp" placeholder="" autocomplete="email"
+                               pattern="[^@\s]+@[^@\s]+\.[a-zA-Zа-яА-Я]{2,}"
+                               title="Введите корректный email, например ivan@example.com" required>
+                        <small id="modalEmailHelp" class="form-text text-muted">We'll never share your email with anyone else.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="modalPassword">Password</label>
+                        <input type="password" class="form-control" id="modalPassword" name="password"
+                               pattern=".{6,}" title="Пароль должен содержать не менее 6 символов" required>
+                    </div>
+                    <div class="form-check">
+                        <input type="checkbox" class="form-check-input" id="modalCheck" name="check">
+                        <label class="form-check-label" for="modalCheck">Check me out</label>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Save changes</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="vendor/jquery-3.6.0.min.js"></script>
+    <script src="vendor/bootstrap.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
