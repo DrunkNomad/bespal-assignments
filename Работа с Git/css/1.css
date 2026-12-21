@@ -1,0 +1,30 @@
+:root { color-scheme: light; font-family: Arial, Helvetica, sans-serif; color: #17333a; background: #f4f8f7; }
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.6; }
+a { color: inherit; }
+.wrap { width: min(100% - 40px, 1000px); margin-inline: auto; }
+.site-header { background: #fff; border-bottom: 1px solid #dce9e6; }
+.header-inner { min-height: 76px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+.brand { font-weight: 800; font-size: 21px; text-decoration: none; color: #137b76; }
+nav { display: flex; gap: 24px; }
+nav a { font-weight: 600; text-decoration: none; }
+nav a:hover, nav a[aria-current] { color: #0b8d83; }
+.intro { max-width: 750px; padding: 96px 0 80px; }
+.label { display: inline-block; text-transform: uppercase; letter-spacing: 0.12em; font-size: 12px; font-weight: 800; color: #0b8d83; }
+h1 { margin: 14px 0 18px; font-size: clamp(32px, 5vw, 60px); line-height: 1.12; }
+h2 { line-height: 1.25; }
+.intro p, .lead { color: #50686e; font-size: 18px; }
+.button { display: inline-flex; align-items: center; gap: 12px; margin-top: 20px; padding: 13px 22px; border-radius: 6px; background: #117d76; color: #fff; font-weight: 700; text-decoration: none; }
+.button:hover { background: #095a55; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.tile { padding: 24px; background: #fff; border: 1px solid #dce9e6; border-radius: 6px; }
+.tile span { color: #0b8d83; font-weight: 800; }
+.tile h2 { margin: 14px 0 8px; font-size: 20px; }
+.tile p { margin: 0; color: #50686e; }
+.article { max-width: 760px; padding-top: 74px; padding-bottom: 60px; }
+.article h1 { font-size: clamp(30px, 4.5vw, 48px); }
+.article h2 { margin: 34px 0 8px; font-size: 24px; }
+.article p { color: #40595f; }
+.back { display: inline-block; margin-top: 24px; font-weight: 700; color: #0b716a; }
+.footer { margin-top: 70px; padding: 28px 0; border-top: 1px solid #dce9e6; color: #6b7f82; font-size: 13px; }
+@media (max-width: 680px) { .header-inner { flex-wrap: wrap; padding-block: 16px; } .intro { padding: 60px 0; } .grid { grid-template-columns: 1fr; } }
