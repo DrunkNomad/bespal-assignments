@@ -31,8 +31,9 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p public
-          git archive --format=tar HEAD -- 'Задание 6. Bootstrap' | tar -xf - -C public
-          git archive --format=tar HEAD -- 'Задание 8. ЧистоДом' | tar -xf - --strip-components=1 -C public
+          cp -a 'Задание 6. Bootstrap' public/
+          cp -a 'Задание 8. ЧистоДом/.' public/
+          test -f public/index.html
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v5
